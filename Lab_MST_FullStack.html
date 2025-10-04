@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Counter Component</title>
+    <style>
+        .message {
+            color: red;
+            margin-top: 10px;
+        }
+        button:disabled {
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div id="counter-app" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh;">
+        <h2 style="font-size: 2rem; margin-bottom: 1.5rem; text-align: center;">Counter Component</h2>
+        <div>
+            <button id="decrement" style="font-size: 1.5rem; width: 2.5rem; height: 2.5rem;">-</button>
+            <span id="count" style="font-size: 2rem; margin: 0 1rem;">0</span>
+            <button id="increment" style="font-size: 1.5rem; width: 2.5rem; height: 2.5rem;">+</button>
+        </div>
+        <div id="message" class="message" style="display:none; font-size: 1.2rem;">maximum limit reached</div>
+    </div>
+
+    <script>
+        const decrementBtn = document.getElementById('decrement');
+        const incrementBtn = document.getElementById('increment');
+        const countSpan = document.getElementById('count');
+        const messageDiv = document.getElementById('message');
+
+        let count = 0;
+        const MIN = 0;
+        const MAX = 10;
+
+        function updateUI() {
+            countSpan.textContent = count;
+            decrementBtn.disabled = count <= MIN;
+            incrementBtn.disabled = count >= MAX;
+            if (count === MAX) {
+                messageDiv.style.display = 'block';
+                setTimeout(() => {
+                    count = MIN;
+                    updateUI();
+                    messageDiv.style.display = 'none';
+                }, 1500);
+            } else {
+                messageDiv.style.display = 'none';
+            }
+        }
+
+        decrementBtn.addEventListener('click', () => {
+            if (count > MIN) {
+                count--;
+                updateUI();
+            }
+        });
+
+        incrementBtn.addEventListener('click', () => {
+            if (count < MAX) {
+                count++;
+                updateUI();
+            }
+        });
+
+        updateUI();
+    </script>
+</body>
+</html>
